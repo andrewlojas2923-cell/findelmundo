@@ -52,7 +52,13 @@ nav a.u{text-decoration:underline}
 .trio .ph:nth-child(1){width:78%;aspect-ratio:1;margin-top:0}
 .trio .ph:nth-child(2){width:100%;aspect-ratio:.78}
 .trio .ph:nth-child(3){width:78%;aspect-ratio:.72;justify-self:end}
-.pano{aspect-ratio:4.2/1;width:100%;margin:56px 0 0}
+.pano{aspect-ratio:2.2/1;width:100%;margin:56px 0 0}
+.pano img{object-position:50% 72%}
+.pano2{aspect-ratio:2.4/1;width:82%;margin:80px 0 0 auto}
+.pano2 img{object-position:50% 62%}
+.trio .ph:nth-child(2) img{object-position:48% 50%}
+.trio .ph:nth-child(3) img{object-position:38% 50%}
+.hero .ph img{object-position:50% 40%}
 
 /* sections */
 .sec{display:grid;grid-template-columns:90px 1fr;gap:10px;margin-top:70px}
@@ -155,14 +161,14 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
   </nav>
 
   <header class="hero">
-    <div class="word"><span class="sw">Q</span>UE<span class="ph empty" data-n="foto 1"><img src="fotos/1.jpg" alt=""></span><span class="sw">D</span>ADA</div>
+    <div class="word"><span class="sw">Q</span>UE<span class="ph empty" data-n="foto 1"><img src="fotos/1.jpg" alt="Selfie de los chavales"></span><span class="sw">D</span>ADA</div>
   </header>
   <p class="sub">Los chavales · Dic 26 — Ene 27</p>
 
   <div class="trio reveal">
-    <span class="ph empty" data-n="foto 2"><img src="fotos/2.jpg" alt=""></span>
-    <span class="ph empty" data-n="foto 3"><img src="fotos/3.jpg" alt=""></span>
-    <span class="ph empty" data-n="foto 4"><img src="fotos/4.jpg" alt=""></span>
+    <span class="ph empty" data-n="foto 2"><img src="fotos/2.jpg" alt="Los chavales en el Retiro"></span>
+    <span class="ph empty" data-n="foto 3"><img src="fotos/3.jpg" alt="Excursión con nieve"></span>
+    <span class="ph empty" data-n="foto 4"><img src="fotos/4.jpg" alt="En el tren"></span>
   </div>
 
   <section class="sec reveal" id="plan">
@@ -176,7 +182,7 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
     </div>
   </section>
 
-  <span class="ph empty pano reveal" data-n="foto 5 · panorámica"><img src="fotos/5.jpg" alt=""></span>
+  <span class="ph empty pano reveal" data-n="foto 5 · panorámica"><img src="fotos/5.jpg" alt="La graduación"></span>
 
   <section class="sec reveal" id="yo">
     <div class="lab">¿Quién eres?</div>
@@ -208,7 +214,9 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
   <button class="send" id="send"><span>Me apunto</span><span>↗</span></button>
   <div class="msg" id="msg"></div>
 
-  <section class="sec reveal" id="ranking" style="margin-top:80px">
+  <span class="ph empty pano2 reveal" data-n="foto 6"><img src="fotos/6.jpg" alt="En la cueva"></span>
+
+  <section class="sec reveal" id="ranking" style="margin-top:60px">
     <div class="lab"><span class="live">En directo</span></div>
     <p class="big">Los tres días que mejor nos vienen. Ahora mismo.</p>
     <ol class="rank full" id="rank"><li class="none">Nadie ha votado aún</li></ol>
