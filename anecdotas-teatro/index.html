@@ -197,10 +197,10 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
   <section class="sec reveal">
     <div class="lab">Qué es esto</div>
     <div>
-      <p class="big">Es para algo de la cena de Navidad. No preguntes. Tres minutos, y nadie verá tus respuestas hasta ese día.</p>
+      <p class="big">Es para algo de la cena de Navidad. No preguntes. Cinco minutos, y nadie más verá tus respuestas.</p>
       <div class="cols">
-        <p>Primero marca todo lo que te haya pasado de la lista. Sé sincero: aquí no hay público.</p>
-        <p>Después cuéntanos una, dos o tres cosas que solo te hayan pasado a ti. Cuanto más concretas y raras, mejor: dónde, cuándo y qué pasó.</p>
+        <p>Primero marca de la lista todo lo que te haya pasado alguna vez. Son cosas normales: seguro que tienes unas cuantas.</p>
+        <p>Después cuéntanos tres anécdotas tuyas de tu vida, fuera del teatro. Cuanto más concretas y raras, mejor: dónde, cuándo y qué pasó.</p>
       </div>
     </div>
   </section>
@@ -216,7 +216,7 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
   <section class="sec reveal" id="comun">
     <div class="lab">Lo de todos<br><br><span id="selcount">0 marcadas</span></div>
     <div>
-      <p class="big">Marca todo lo que hayas hecho alguna vez.</p>
+      <p class="big">Marca todo lo que te haya pasado alguna vez.</p>
       <div class="checks" id="checks"></div>
     </div>
   </section>
@@ -226,10 +226,10 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
   <section class="sec reveal" id="tuyo">
     <div class="lab">Lo tuyo</div>
     <div>
-      <p class="big">Algo que solo te haya pasado a ti. Muy concreto.</p>
-      <label class="txt"><span>Anécdota 1 (obligatoria)</span><textarea id="a1" maxlength="400" placeholder="Ej.: En el estreno se me cayó la peluca en mitad del monólogo y seguí como si nada."></textarea></label>
-      <label class="txt"><span>Anécdota 2 (opcional)</span><textarea id="a2" maxlength="400" placeholder="Otra que solo sepas tú…"></textarea></label>
-      <label class="txt"><span>Anécdota 3 (opcional)</span><textarea id="a3" maxlength="400" placeholder="La más rara que tengas."></textarea></label>
+      <p class="big">Tres anécdotas tuyas, fuera del teatro. Que solo te hayan pasado a ti.</p>
+      <label class="txt"><span>Anécdota 1</span><textarea id="a1" maxlength="400" placeholder="Ej.: En un viaje a Lisboa me quedé encerrado en el baño de un tren y salí en la siguiente parada."></textarea></label>
+      <label class="txt"><span>Anécdota 2</span><textarea id="a2" maxlength="400" placeholder="Otra que solo te haya pasado a ti…"></textarea></label>
+      <label class="txt"><span>Anécdota 3</span><textarea id="a3" maxlength="400" placeholder="La más rara que tengas."></textarea></label>
     </div>
   </section>
 
@@ -247,26 +247,22 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
 const db = window.supabase ? supabase.createClient("https://qvocvnmmfwgopdfnqwgd.supabase.co","sb_publishable_rvj3rYOhkmgSx_1OJE_Blw_PQ7WGHa8") : null;
 
 const LISTA = [
-  "Me he quedado en blanco en escena",
-  "He improvisado para tapar el fallo de otro",
-  "Me ha dado la risa en mitad de una escena seria",
-  "He llegado tarde a un ensayo",
-  "Me he aprendido el texto la noche antes",
-  "Me he dejado parte del vestuario o una prop en casa",
-  "He salido a escena por el lado equivocado",
-  "Me he caído o tropezado en el escenario",
-  "He roto algo del decorado",
-  "Me ha sonado el móvil en un ensayo",
-  "He cambiado una frase del texto y nadie se ha dado cuenta",
-  "He ensayado el texto en voz alta en el metro o el bus",
-  "He hecho un cambio de vestuario en menos de un minuto",
-  "He hecho más de un personaje en la misma obra",
-  "He hecho de animal, objeto o algo que no era una persona",
-  "He cantado o bailado en una obra",
-  "He llorado en un ensayo o en una función",
-  "He tenido un ataque de nervios antes de salir",
-  "Me he dormido en un ensayo",
-  "He ido a un casting fuera del grupo"
+  "Me he quedado dormido en el bus o el metro y me he pasado de parada",
+  "He perdido las llaves, la cartera o el móvil",
+  "He mandado un mensaje a la persona equivocada",
+  "Me he caído en la calle delante de gente",
+  "He fingido hablar por teléfono para no saludar a alguien",
+  "He saludado a alguien que no me saludaba a mí",
+  "He llegado tarde por quedarme dormido",
+  "Me ha dado la risa en un momento serio",
+  "Me he visto una serie entera en un fin de semana",
+  "He cantado a gritos en la ducha o en el coche",
+  "Me he equivocado de día en un plan o un examen",
+  "He llorado con una película de dibujos",
+  "He salido a la calle con algo de ropa del revés",
+  "He cocinado algo que ha salido fatal",
+  "Me he perdido en una ciudad sin batería en el móvil",
+  "He tenido un apodo que prefiero no decir"
 ];
 const sel = new Set();
 const box = document.getElementById("checks");
@@ -288,7 +284,7 @@ document.getElementById("send").onclick = async () => {
   const apellidos = document.getElementById("apellidos").value.trim();
   const anecdotas = ["a1","a2","a3"].map(i => document.getElementById(i).value.trim()).filter(Boolean);
   if (!nombre || !apellidos) { document.getElementById("yo").scrollIntoView({behavior:"smooth"}); return msg("Falta tu nombre y apellidos", "err"); }
-  if (!anecdotas.length) { document.getElementById("tuyo").scrollIntoView({behavior:"smooth"}); return msg("Cuéntanos al menos una anécdota tuya", "err"); }
+  if (anecdotas.length < 3) { document.getElementById("tuyo").scrollIntoView({behavior:"smooth"}); return msg("Faltan anécdotas: escribe las tres", "err"); }
   if (!db) return msg("Sin conexión. Recarga la página.", "err");
   const btn = document.getElementById("send"); btn.disabled = true; msg("Enviando…");
   const { error } = await db.from("anecdotas_teatro").insert({ nombre, apellidos, marcadas: [...sel], anecdotas });
