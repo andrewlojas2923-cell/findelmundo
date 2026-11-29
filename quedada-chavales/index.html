@@ -208,7 +208,7 @@ async function load(){
     for (const d of r.dias){ counts[d]=(counts[d]||0)+1; (who[d] ||= []).push(r.nombre); }
   }
   const total = list.length;
-  const top = Object.entries(counts).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0])).slice(0,10);
+  const top = Object.entries(counts).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0])).slice(0,3);
   const rank = document.getElementById("rank");
   rank.innerHTML = top.length ? top.map(([d,n],i)=>`
     <li><div class="rtop"><span class="pos">${i+1}</span><span class="date">${fmt(d)}</span><span class="cnt">${n}/${total}</span></div>
