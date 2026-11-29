@@ -63,13 +63,19 @@ nav a.u{text-decoration:underline}
 .trio .sticker:nth-child(3){--r:-4deg;margin-top:26px}
 .hint{text-align:center;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--mauve);margin-top:18px}
 .pano{aspect-ratio:2.2/1;width:100%;margin:56px 0 0}
-.pano img{object-position:50% 72%}
+.pano img{object-position:50% 60%}
 .pano2{aspect-ratio:2.4/1;width:100%;margin:80px auto 0}
 .pano2 img{object-position:50% 35%}
-.trio .ph:nth-child(1) img{object-position:80% 50%}
-.trio .ph:nth-child(2) img{object-position:48% 50%}
-.trio .ph:nth-child(3) img{object-position:38% 50%}
-.hero .ph img{object-position:50% 40%}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:80px 0 0;position:relative;z-index:3}
+.duo .ph{aspect-ratio:.75}
+.duo .sticker:nth-child(1){--r:-3deg;width:88%}
+.duo .sticker:nth-child(2){--r:4deg;width:88%;justify-self:end;margin-top:40px}
+.duo .ph:nth-child(1) img{object-position:50% 40%}
+.duo .ph:nth-child(2) img{object-position:50% 70%}
+.trio .ph:nth-child(1) img{object-position:60% 50%}
+.trio .ph:nth-child(2) img{object-position:40% 50%}
+.trio .ph:nth-child(3) img{object-position:50% 50%}
+.hero .ph img{object-position:50% 72%}
 
 /* sections */
 .sec{display:grid;grid-template-columns:90px 1fr;gap:10px;margin-top:70px}
@@ -172,7 +178,7 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
   </nav>
 
   <header class="hero">
-    <div class="word"><span class="sw">N</span>AVI<span class="ph empty sticker" data-n="foto 1"><img src="fotos/1.jpg" alt="El grupo de teatro"></span><span class="sw">D</span>AD</div>
+    <div class="word"><span class="sw">N</span>AVI<span class="ph empty sticker" data-n="foto 1"><img src="fotos/1.jpg" alt="Selfie del grupo en el espejo de la escalera"></span><span class="sw">D</span>AD</div>
   </header>
   <p class="sub">Cena del grupo de teatro · Dic — Ene</p>
 
@@ -194,7 +200,7 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
     </div>
   </section>
 
-  <span class="ph empty pano reveal" data-n="foto 5 · panorámica"><img src="fotos/5.jpg" alt="Foto del grupo"></span>
+  <span class="ph empty pano reveal" data-n="foto 5 · panorámica"><img src="fotos/5.jpg" alt="El grupo de teatro de negro tras la función"></span>
 
   <section class="sec reveal" id="yo">
     <div class="lab">¿Quién eres?</div>
@@ -226,7 +232,10 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
   <button class="send" id="send"><span>Me apunto</span><span>↗︎</span></button>
   <div class="msg" id="msg"></div>
 
-  <span class="ph empty pano2 reveal" data-n="foto 6"><img src="fotos/6.jpg" alt="Foto del grupo"></span>
+  <div class="duo">
+    <span class="ph empty sticker" data-n="foto 6"><img src="fotos/6.jpg" alt="Foto del grupo en el espejo de la calle"></span>
+    <span class="ph empty sticker" data-n="foto 7"><img src="fotos/7.jpg" alt="Foto del grupo en Toledo"></span>
+  </div>
 
   <section class="sec reveal" id="ranking" style="margin-top:60px">
     <div class="lab"><span class="live">En directo</span></div>
