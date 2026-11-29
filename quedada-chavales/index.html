@@ -39,7 +39,7 @@ nav a.u{text-decoration:underline}
 .hero{position:relative;margin:26px -6px 0;display:flex;align-items:center;justify-content:center;line-height:.82}
 .word{font-family:var(--disp);font-size:clamp(64px,20vw,180px);color:var(--pink);transform:skewX(-9deg);letter-spacing:-.01em;white-space:nowrap;display:flex;align-items:center}
 .sw{font-family:var(--script);font-weight:400;font-size:1.5em;line-height:0;margin-right:-.28em;position:relative;top:.12em;transform:skewX(9deg);display:inline-block;z-index:2}
-.hero .ph{width:clamp(56px,16vw,130px);height:clamp(84px,22vw,180px);margin:0 .02em;flex:none;transform:skewX(9deg)}
+.hero .ph{width:clamp(60px,17vw,136px);height:clamp(90px,24vw,190px);margin:0 .02em;flex:none}
 .sub{font-family:var(--disp);font-style:normal;transform:skewX(-9deg);text-align:center;font-size:clamp(18px,4.8vw,34px);margin:14px 0 0;letter-spacing:.005em}
 
 /* photo slots */
@@ -48,13 +48,22 @@ nav a.u{text-decoration:underline}
 .ph.empty{background:repeating-linear-gradient(135deg,#2c2a2c 0 8px,#262426 8px 16px);outline:1px solid var(--line)}
 .ph.empty img{display:none}
 .ph.empty::after{content:attr(data-n);position:absolute;inset:0;display:grid;place-items:center;font-size:9px;letter-spacing:.12em;color:var(--mauve);text-transform:uppercase}
-.trio{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:start;gap:0;margin:34px 0 0}
+.trio{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:start;gap:6px;margin:40px 0 0;position:relative;z-index:3}
 .trio .ph:nth-child(1){width:78%;aspect-ratio:1;margin-top:0}
 .trio .ph:nth-child(2){width:100%;aspect-ratio:.78}
 .trio .ph:nth-child(3){width:78%;aspect-ratio:.72;justify-self:end}
+/* pegatinas arrastrables */
+.sticker{--x:0px;--y:0px;--r:0deg;--s:1;border:5px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.45);transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s));touch-action:none;cursor:grab;z-index:3;transition:box-shadow .15s,scale .15s;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.sticker img{pointer-events:none}
+.sticker.drag{--s:1.06;cursor:grabbing;box-shadow:0 22px 40px rgba(0,0,0,.6);z-index:20}
+.hero .sticker{--r:-22deg;z-index:4}
+.trio .sticker:nth-child(1){--r:-7deg}
+.trio .sticker:nth-child(2){--r:3deg}
+.trio .sticker:nth-child(3){--r:-4deg;margin-top:26px}
+.hint{text-align:center;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--mauve);margin-top:18px}
 .pano{aspect-ratio:2.2/1;width:100%;margin:56px 0 0}
 .pano img{object-position:50% 72%}
-.pano2{aspect-ratio:2.4/1;width:82%;margin:80px 0 0 auto}
+.pano2{aspect-ratio:2.4/1;width:100%;margin:80px auto 0}
 .pano2 img{object-position:50% 62%}
 .trio .ph:nth-child(2) img{object-position:48% 50%}
 .trio .ph:nth-child(3) img{object-position:38% 50%}
@@ -161,15 +170,16 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
   </nav>
 
   <header class="hero">
-    <div class="word"><span class="sw">Q</span>UE<span class="ph empty" data-n="foto 1"><img src="fotos/1.jpg" alt="Selfie de los chavales"></span><span class="sw">D</span>ADA</div>
+    <div class="word"><span class="sw">Q</span>UE<span class="ph empty sticker" data-n="foto 1"><img src="fotos/1.jpg" alt="Selfie de los chavales"></span><span class="sw">D</span>ADA</div>
   </header>
   <p class="sub">Los chavales · Dic 26 — Ene 27</p>
 
-  <div class="trio reveal">
-    <span class="ph empty" data-n="foto 2"><img src="fotos/2.jpg" alt="Los chavales en el Retiro"></span>
-    <span class="ph empty" data-n="foto 3"><img src="fotos/3.jpg" alt="Excursión con nieve"></span>
-    <span class="ph empty" data-n="foto 4"><img src="fotos/4.jpg" alt="En el tren"></span>
+  <div class="trio">
+    <span class="ph empty sticker" data-n="foto 2"><img src="fotos/2.jpg" alt="Los chavales en el Retiro"></span>
+    <span class="ph empty sticker" data-n="foto 3"><img src="fotos/3.jpg" alt="Excursión con nieve"></span>
+    <span class="ph empty sticker" data-n="foto 4"><img src="fotos/4.jpg" alt="En el tren"></span>
   </div>
+  <p class="hint">Arrastra las fotos ✋</p>
 
   <section class="sec reveal" id="plan">
     <div class="lab">El plan</div>
@@ -204,14 +214,14 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
     <div class="lab">¿Qué te apetece?</div>
     <p class="big">Lo de siempre o algo nuevo. Elige uno, el resto lo discutimos en el grupo.</p>
     <div class="cards full" id="prefs">
-      <button class="card" data-v="comida"><h4><i>C</i>omida</h4><p>Mesa larga, sobremesa eterna y nadie con prisa.</p><span class="cnt" data-c="comida">0 votos</span><span class="arr">↗</span></button>
-      <button class="card" data-v="cena"><h4><i>C</i>ena</h4><p>Se empieza cenando. Cómo acaba, ya se verá.</p><span class="cnt" data-c="cena">0 votos</span><span class="arr">↗</span></button>
-      <button class="card" data-v="tomar algo"><h4><i>T</i>omar algo</h4><p>Unas cañas, una terraza y ponernos al día.</p><span class="cnt" data-c="tomar algo">0 votos</span><span class="arr">↗</span></button>
-      <button class="card" data-v="me da igual"><h4><i>M</i>e da igual</h4><p>Yo voy a donde vayáis. Lo importante es ir.</p><span class="cnt" data-c="me da igual">0 votos</span><span class="arr">↗</span></button>
+      <button class="card" data-v="comida"><h4><i>C</i>omida</h4><p>Mesa larga, sobremesa eterna y nadie con prisa.</p><span class="cnt" data-c="comida">0 votos</span><span class="arr">↗︎</span></button>
+      <button class="card" data-v="cena"><h4><i>C</i>ena</h4><p>Se empieza cenando. Cómo acaba, ya se verá.</p><span class="cnt" data-c="cena">0 votos</span><span class="arr">↗︎</span></button>
+      <button class="card" data-v="tomar algo"><h4><i>T</i>omar algo</h4><p>Unas cañas, una terraza y ponernos al día.</p><span class="cnt" data-c="tomar algo">0 votos</span><span class="arr">↗︎</span></button>
+      <button class="card" data-v="me da igual"><h4><i>M</i>e da igual</h4><p>Yo voy a donde vayáis. Lo importante es ir.</p><span class="cnt" data-c="me da igual">0 votos</span><span class="arr">↗︎</span></button>
     </div>
   </section>
 
-  <button class="send" id="send"><span>Me apunto</span><span>↗</span></button>
+  <button class="send" id="send"><span>Me apunto</span><span>↗︎</span></button>
   <div class="msg" id="msg"></div>
 
   <span class="ph empty pano2 reveal" data-n="foto 6"><img src="fotos/6.jpg" alt="En la cueva"></span>
@@ -243,6 +253,22 @@ let pref = null, counts = {};
 document.querySelectorAll(".ph img").forEach(img=>{
   const ok=()=>img.parentElement.classList.remove("empty");
   if (img.complete && img.naturalWidth) ok(); else img.addEventListener("load",ok);
+});
+
+// pegatinas: arrastrar con dedo o ratón
+let zTop=10;
+document.querySelectorAll(".sticker").forEach(el=>{
+  let sx,sy,ox=0,oy=0,id=null;
+  el.addEventListener("pointerdown",e=>{
+    id=e.pointerId; el.setPointerCapture(id); el.classList.add("drag"); el.style.zIndex=++zTop;
+    sx=e.clientX; sy=e.clientY;
+  });
+  el.addEventListener("pointermove",e=>{
+    if (e.pointerId!==id) return;
+    el.style.setProperty("--x",(ox+e.clientX-sx)+"px"); el.style.setProperty("--y",(oy+e.clientY-sy)+"px");
+  });
+  const end=e=>{ if (e.pointerId!==id) return; ox+=e.clientX-sx; oy+=e.clientY-sy; id=null; el.classList.remove("drag"); };
+  el.addEventListener("pointerup",end); el.addEventListener("pointercancel",end);
 });
 
 const iso = (y,m,d) => `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
