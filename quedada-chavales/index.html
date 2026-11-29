@@ -53,18 +53,19 @@ nav a.u{text-decoration:underline}
 .trio .ph:nth-child(2){width:100%;aspect-ratio:.78}
 .trio .ph:nth-child(3){width:78%;aspect-ratio:.72;justify-self:end}
 /* pegatinas arrastrables */
-.sticker{--x:0px;--y:0px;--r:0deg;--s:1;border:5px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.45);transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s));touch-action:none;cursor:grab;z-index:3;transition:box-shadow .15s,scale .15s;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.sticker{--x:0px;--y:0px;--r:0deg;--spin:0deg;--s:1;border:5px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.45);transform:translate(var(--x),var(--y)) rotate(calc(var(--r) + var(--spin))) scale(var(--s));touch-action:none;will-change:transform;cursor:grab;z-index:3;transition:box-shadow .15s,scale .15s;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 .sticker img{pointer-events:none}
 .sticker.drag{--s:1.06;cursor:grabbing;box-shadow:0 22px 40px rgba(0,0,0,.6);z-index:20}
-.hero .sticker{--r:-22deg;z-index:4}
-.trio .sticker:nth-child(1){--r:-7deg}
+.hero .sticker{--r:0deg;z-index:4}
+.trio .sticker:nth-child(1){--r:-2deg}
 .trio .sticker:nth-child(2){--r:3deg}
 .trio .sticker:nth-child(3){--r:-4deg;margin-top:26px}
 .hint{text-align:center;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--mauve);margin-top:18px}
 .pano{aspect-ratio:2.2/1;width:100%;margin:56px 0 0}
 .pano img{object-position:50% 72%}
 .pano2{aspect-ratio:2.4/1;width:100%;margin:80px auto 0}
-.pano2 img{object-position:50% 62%}
+.pano2 img{object-position:50% 35%}
+.trio .ph:nth-child(1) img{object-position:80% 50%}
 .trio .ph:nth-child(2) img{object-position:48% 50%}
 .trio .ph:nth-child(3) img{object-position:38% 50%}
 .hero .ph img{object-position:50% 40%}
@@ -255,20 +256,49 @@ document.querySelectorAll(".ph img").forEach(img=>{
   if (img.complete && img.naturalWidth) ok(); else img.addEventListener("load",ok);
 });
 
-// pegatinas: arrastrar con dedo o ratón
+// pegatinas: arrastrar, lanzar y rebotar contra los bordes
 let zTop=10;
+const sheet=document.querySelector(".sheet");
 document.querySelectorAll(".sticker").forEach(el=>{
-  let sx,sy,ox=0,oy=0,id=null;
+  const s={x:0,y:0,vx:0,vy:0,spin:0,va:0,id:null,lx:0,ly:0,lt:0,raf:0};
+  const paint=()=>{ el.style.setProperty("--x",s.x+"px"); el.style.setProperty("--y",s.y+"px"); el.style.setProperty("--spin",s.spin+"deg"); };
   el.addEventListener("pointerdown",e=>{
-    id=e.pointerId; el.setPointerCapture(id); el.classList.add("drag"); el.style.zIndex=++zTop;
-    sx=e.clientX; sy=e.clientY;
+    cancelAnimationFrame(s.raf); s.id=e.pointerId; el.setPointerCapture(s.id);
+    el.classList.add("drag"); el.style.zIndex=++zTop;
+    s.lx=e.clientX; s.ly=e.clientY; s.lt=performance.now(); s.vx=s.vy=0;
   });
   el.addEventListener("pointermove",e=>{
-    if (e.pointerId!==id) return;
-    el.style.setProperty("--x",(ox+e.clientX-sx)+"px"); el.style.setProperty("--y",(oy+e.clientY-sy)+"px");
+    if (e.pointerId!==s.id) return;
+    const now=performance.now(), dt=Math.max(now-s.lt,1);
+    const dx=e.clientX-s.lx, dy=e.clientY-s.ly;
+    s.x+=dx; s.y+=dy;
+    s.vx=s.vx*.4+(dx/dt)*.6; s.vy=s.vy*.4+(dy/dt)*.6;   // px/ms
+    s.lx=e.clientX; s.ly=e.clientY; s.lt=now; paint();
   });
-  const end=e=>{ if (e.pointerId!==id) return; ox+=e.clientX-sx; oy+=e.clientY-sy; id=null; el.classList.remove("drag"); };
-  el.addEventListener("pointerup",end); el.addEventListener("pointercancel",end);
+  const release=e=>{
+    if (e.pointerId!==s.id) return;
+    s.id=null; el.classList.remove("drag");
+    if (performance.now()-s.lt>80){ s.vx=s.vy=0; }      // soltado quieto: se queda
+    s.va=s.vx*6; fly();
+  };
+  el.addEventListener("pointerup",release); el.addEventListener("pointercancel",release);
+  function fly(){
+    let last=performance.now();
+    const step=now=>{
+      const dt=Math.min(now-last,32); last=now;
+      s.x+=s.vx*dt; s.y+=s.vy*dt; s.spin+=s.va*dt*.06;
+      const f=Math.pow(.9965,dt); s.vx*=f; s.vy*=f; s.va*=f;
+      // rebote contra los bordes de la página negra
+      const r=el.getBoundingClientRect(), w=sheet.getBoundingClientRect(), k=.75;
+      if (r.left<w.left){ s.x+=w.left-r.left; s.vx=Math.abs(s.vx)*k; s.va=-s.va; }
+      if (r.right>w.right){ s.x-=r.right-w.right; s.vx=-Math.abs(s.vx)*k; s.va=-s.va; }
+      if (r.top<w.top){ s.y+=w.top-r.top; s.vy=Math.abs(s.vy)*k; }
+      if (r.bottom>w.bottom){ s.y-=r.bottom-w.bottom; s.vy=-Math.abs(s.vy)*k; }
+      paint();
+      if (Math.hypot(s.vx,s.vy)>.01 || Math.abs(s.va)>.01) s.raf=requestAnimationFrame(step);
+    };
+    s.raf=requestAnimationFrame(step);
+  }
 });
 
 const iso = (y,m,d) => `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
