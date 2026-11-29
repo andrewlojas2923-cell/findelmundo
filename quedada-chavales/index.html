@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quedada de los chavales</title>
+<meta name="description" content="Marca qué días puedes en diciembre y enero y elegimos fecha.">
+<meta property="og:title" content="Quedada de los chavales 🍻">
+<meta property="og:description" content="Marca tus días libres de diciembre y enero. Ranking en directo.">
+<meta name="theme-color" content="#0f1115">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1115; --card:#181b22; --line:#262a33; --text:#f2f3f5; --muted:#8b909c;
+    --accent:#ff6b3d; --accent2:#ffb340; --ok:#3ddc97; --sel:#ff6b3d;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif}
+  body{padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 24px)}
+  main{max-width:560px;margin:0 auto;padding:20px 16px}
+  header{padding:12px 0 20px}
+  .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);margin-bottom:10px}
+  h1{font-size:34px;line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .lead{color:var(--muted);margin:0;font-size:15px;line-height:1.5}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+  h2{font-size:17px;margin:0 0 14px;font-weight:700}
+  h2 small{color:var(--muted);font-weight:500;font-size:13px;margin-left:6px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}
+  input[type=text]:focus{border-color:var(--accent)}
+  .month{margin-bottom:18px}
+  .month h3{font-size:14px;font-weight:600;margin:0 0 8px;text-transform:capitalize}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .dow{font-size:11px;color:var(--muted);text-align:center;padding-bottom:2px}
+  .day{aspect-ratio:1;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;user-select:none;-webkit-user-select:none;position:relative;transition:transform .08s ease, background .15s ease}
+  .day:active{transform:scale(.94)}
+  .day.we{color:var(--accent2)}
+  .day.on{background:var(--sel);border-color:var(--sel);color:#fff}
+  .day .n{position:absolute;right:3px;top:2px;font-size:9px;font-weight:700;color:var(--ok)}
+  .day.on .n{color:#fff}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .chip{font:inherit;font-size:13px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+  .prefs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pref{font:inherit;font-size:15px;font-weight:600;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 10px;cursor:pointer;text-align:center}
+  .pref .e{display:block;font-size:22px;margin-bottom:4px}
+  .pref.on{border-color:var(--accent);background:rgba(255,107,61,.14)}
+  .send{width:100%;font:inherit;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),#ff8a3d);border:0;border-radius:14px;padding:16px;cursor:pointer;margin-top:4px}
+  .send:disabled{opacity:.5}
+  .msg{font-size:14px;margin-top:10px;min-height:20px;text-align:center}
+  .msg.err{color:#ff6b6b}.msg.ok{color:var(--ok)}
+  .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ok);font-weight:600}
+  .live i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:p 1.6s infinite}
+  @keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
+  .rank{list-style:none;margin:0;padding:0}
+  .rank li{padding:12px 0;border-top:1px solid var(--line)}
+  .rank li:first-child{border-top:0}
+  .rtop{display:flex;align-items:center;gap:10px}
+  .pos{width:28px;font-weight:800;font-size:15px;color:var(--muted)}
+  .rank li:nth-child(1) .pos{color:#ffd24a}.rank li:nth-child(2) .pos{color:#cfd5df}.rank li:nth-child(3) .pos{color:#d99a5b}
+  .date{flex:1;font-weight:600;font-size:15px;text-transform:capitalize}
+  .cnt{font-weight:800;font-size:15px}
+  .bar{height:6px;background:var(--bg);border-radius:6px;margin:8px 0 6px 38px;overflow:hidden}
+  .bar b{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:6px}
+  .who{margin-left:38px;font-size:12px;color:var(--muted);line-height:1.4}
+  .prefstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+  .ps{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+  .ps b{display:block;font-size:20px}
+  .ps span{font-size:11px;color:var(--muted)}
+  .empty{color:var(--muted);font-size:14px;text-align:center;padding:10px 0}
+  .people{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="tag">Diciembre 2026 · Enero 2027</div>
+    <h1>Quedada de los <span>chavales</span> 🍻</h1>
+    <p class="lead">Pon tu nombre, marca todos los días que puedes y di qué te apetece. El ranking se actualiza solo.</p>
+  </header>
+
+  <form id="f" class="card" autocomplete="on">
+    <h2>¿Quién eres?</h2>
+    <div class="row">
+      <div><label for="nombre">Nombre</label><input id="nombre" type="text" maxlength="60" required autocomplete="given-name"></div>
+      <div><label for="apellidos">Apellidos</label><input id="apellidos" type="text" maxlength="80" required autocomplete="family-name"></div>
+    </div>
+  </form>
+
+  <section class="card">
+    <h2>¿Qué días puedes? <small id="selcount">0 marcados</small></h2>
+    <div class="quick">
+      <button class="chip" data-q="fri">Todos los viernes</button>
+      <button class="chip" data-q="sat">Todos los sábados</button>
+      <button class="chip" data-q="none">Borrar</button>
+    </div>
+    <div id="cal"></div>
+  </section>
+
+  <section class="card">
+    <h2>¿Qué prefieres?</h2>
+    <div class="prefs" id="prefs">
+      <button class="pref" data-v="comida"><span class="e">🍝</span>Comida</button>
+      <button class="pref" data-v="cena"><span class="e">🍽️</span>Cena</button>
+      <button class="pref" data-v="tomar algo"><span class="e">🍺</span>Tomar algo</button>
+      <button class="pref" data-v="me da igual"><span class="e">🤷</span>Me da igual</button>
+    </div>
+  </section>
+
+  <button class="send" id="send">Enviar mis días</button>
+  <div class="msg" id="msg"></div>
+
+  <section class="card" style="margin-top:20px">
+    <h2 style="display:flex;justify-content:space-between;align-items:center">Ranking de días <span class="live"><i></i>en directo</span></h2>
+    <ol class="rank" id="rank"><li class="empty">Aún no ha votado nadie. ¡Sé el primero!</li></ol>
+    <div class="people" id="people"></div>
+  </section>
+
+  <section class="card">
+    <h2>Plan preferido</h2>
+    <div class="prefstats" id="pstats"></div>
+  </section>
+
+  <footer>Si vuelves a enviar con el mismo nombre y apellidos, se queda tu última respuesta.</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://qvocvnmmfwgopdfnqwgd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_rvj3rYOhkmgSx_1OJE_Blw_PQ7WGHa8";
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const MONTHS = [[2026,11],[2027,0]];
+const PREFS = [["comida","🍝","Comida"],["cena","🍽️","Cena"],["tomar algo","🍺","Tomar algo"],["me da igual","🤷","Me da igual"]];
+const sel = new Set();
+let pref = null;
+let counts = {};
+
+const iso = (y,m,d) => `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+const fmt = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}); };
+const esc = s => s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function buildCal(){
+  const cal = document.getElementById("cal");
+  cal.innerHTML = "";
+  for (const [y,m] of MONTHS){
+    const wrap = document.createElement("div"); wrap.className = "month";
+    wrap.innerHTML = `<h3>${new Date(y,m,1).toLocaleDateString("es-ES",{month:"long",year:"numeric"})}</h3>`;
+    const g = document.createElement("div"); g.className = "grid";
+    ["L","M","X","J","V","S","D"].forEach(d=>g.insertAdjacentHTML("beforeend",`<div class="dow">${d}</div>`));
+    const offset = (new Date(y,m,1).getDay()+6)%7;
+    for (let i=0;i<offset;i++) g.appendChild(document.createElement("div"));
+    const last = new Date(y,m+1,0).getDate();
+    for (let d=1; d<=last; d++){
+      const k = iso(y,m,d), wd = new Date(y,m,d).getDay();
+      const b = document.createElement("button");
+      b.className = "day" + (wd===0||wd===6||wd===5 ? " we":"") + (sel.has(k)?" on":"");
+      b.dataset.k = k; b.dataset.wd = wd;
+      b.innerHTML = d + (counts[k] ? `<span class="n">${counts[k]}</span>` : "");
+      b.onclick = () => { sel.has(k) ? sel.delete(k) : sel.add(k); b.classList.toggle("on"); upd(); };
+      g.appendChild(b);
+    }
+    wrap.appendChild(g); cal.appendChild(wrap);
+  }
+}
+function upd(){ document.getElementById("selcount").textContent = sel.size + (sel.size===1?" marcado":" marcados"); }
+
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+  const q = c.dataset.q;
+  if (q==="none") sel.clear();
+  else document.querySelectorAll(".day").forEach(b=>{ if (+b.dataset.wd === (q==="fri"?5:6)) sel.add(b.dataset.k); });
+  buildCal(); upd();
+});
+document.querySelectorAll(".pref").forEach(p=>p.onclick=()=>{
+  pref = p.dataset.v;
+  document.querySelectorAll(".pref").forEach(x=>x.classList.toggle("on",x===p));
+});
+
+const msg = (t,c) => { const m = document.getElementById("msg"); m.textContent = t; m.className = "msg " + (c||""); };
+
+document.getElementById("send").onclick = async () => {
+  const nombre = document.getElementById("nombre").value.trim();
+  const apellidos = document.getElementById("apellidos").value.trim();
+  if (!nombre || !apellidos) return msg("Pon tu nombre y apellidos 👆","err");
+  if (!sel.size) return msg("Marca al menos un día 📅","err");
+  if (!pref) return msg("Elige qué prefieres 🍺","err");
+  const btn = document.getElementById("send"); btn.disabled = true; msg("Enviando…");
+  const { error } = await db.from("respuestas").insert({ nombre, apellidos, dias:[...sel].sort(), preferencia:pref });
+  btn.disabled = false;
+  if (error) return msg("No se ha podido enviar. Prueba otra vez.","err");
+  try { localStorage.setItem("quedada", JSON.stringify({nombre,apellidos,dias:[...sel],pref})); } catch(e){}
+  msg("¡Hecho, " + nombre + "! Ya cuentas en el ranking 🙌","ok");
+  load();
+};
+
+async function load(){
+  const { data, error } = await db.from("respuestas").select("nombre,apellidos,dias,preferencia,created_at").order("created_at",{ascending:true});
+  if (error || !data) return;
+  const people = new Map();
+  for (const r of data) people.set((r.nombre+" "+r.apellidos).toLowerCase().replace(/\s+/g," ").trim(), r);
+  const list = [...people.values()];
+  counts = {}; const who = {}; const pc = {};
+  for (const r of list){
+    pc[r.preferencia] = (pc[r.preferencia]||0)+1;
+    for (const d of r.dias){ counts[d]=(counts[d]||0)+1; (who[d] ||= []).push(r.nombre); }
+  }
+  const total = list.length;
+  const top = Object.entries(counts).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0])).slice(0,10);
+  const rank = document.getElementById("rank");
+  rank.innerHTML = top.length ? top.map(([d,n],i)=>`
+    <li><div class="rtop"><span class="pos">${i+1}</span><span class="date">${fmt(d)}</span><span class="cnt">${n}/${total}</span></div>
+    <div class="bar"><b style="width:${Math.round(n/total*100)}%"></b></div>
+    <div class="who">${who[d].map(esc).join(", ")}</div></li>`).join("")
+    : `<li class="empty">Aún no ha votado nadie. ¡Sé el primero!</li>`;
+  document.getElementById("people").textContent = total ? `Han respondido ${total}: ${list.map(r=>r.nombre+" "+r.apellidos.split(" ")[0]).join(", ")}` : "";
+  document.getElementById("pstats").innerHTML = PREFS.map(([k,e,l])=>`<div class="ps"><b>${pc[k]||0}</b><span>${e} ${l}</span></div>`).join("");
+  buildCal();
+}
+
+try {
+  const s = JSON.parse(localStorage.getItem("quedada")||"null");
+  if (s){ document.getElementById("nombre").value=s.nombre; document.getElementById("apellidos").value=s.apellidos; s.dias.forEach(d=>sel.add(d)); pref=s.pref; document.querySelectorAll(".pref").forEach(x=>x.classList.toggle("on",x.dataset.v===pref)); }
+} catch(e){}
+
+buildCal(); upd(); load();
+db.channel("respuestas").on("postgres_changes",{event:"INSERT",schema:"public",table:"respuestas"},load).subscribe();
+setInterval(load, 20000);
+</script>
+</body>
+</html>
