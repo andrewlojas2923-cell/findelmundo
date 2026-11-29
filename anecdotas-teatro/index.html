@@ -186,7 +186,7 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
 <div class="sheet">
   <nav>
     <span class="logo">teatro</span>
-    <ul><li><a href="#comun">Lo de todos</a></li><li><a href="#tuyo">Lo tuyo</a></li><li><a class="u" href="#yo">Enviar</a></li></ul>
+    <ul><li><a href="#tuyo">Tus anécdotas</a></li><li><a class="u" href="#yo">Enviar</a></li></ul>
   </nav>
 
   <header class="hero">
@@ -197,10 +197,10 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
   <section class="sec reveal">
     <div class="lab">Qué es esto</div>
     <div>
-      <p class="big">Es para algo de la cena de Navidad. No preguntes. Cinco minutos, y nadie más verá tus respuestas.</p>
+      <p class="big">Es para algo de la cena de Navidad. No preguntes. Tres anécdotas tuyas y listo. Nadie más verá tus respuestas.</p>
       <div class="cols">
-        <p>Primero marca de la lista todo lo que te haya pasado alguna vez. Son cosas normales: seguro que tienes unas cuantas.</p>
-        <p>Después cuéntanos tres anécdotas tuyas de tu vida, fuera del teatro. Cuanto más concretas y raras, mejor: dónde, cuándo y qué pasó.</p>
+        <p>No hace falta que sean de teatro: son anécdotas personales, de tu vida. Algo gracioso que te pasó, algo raro, algo que siempre cuentas o algo que quieras destacar de ti.</p>
+        <p>Tampoco tiene que ser nada íntimo: solo algo que te apetezca contar. Cuanto más concreto, mejor: dónde, cuándo y qué pasó.</p>
       </div>
     </div>
   </section>
@@ -213,20 +213,13 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
     </div>
   </section>
 
-  <section class="sec reveal" id="comun">
-    <div class="lab">Lo de todos<br><br><span id="selcount">0 marcadas</span></div>
-    <div>
-      <p class="big">Marca todo lo que te haya pasado alguna vez.</p>
-      <div class="checks" id="checks"></div>
-    </div>
-  </section>
 
   <span class="ph empty pano reveal" data-n="foto"><img src="../cena-teatro/fotos/5.jpg" alt="El grupo de teatro"></span>
 
   <section class="sec reveal" id="tuyo">
     <div class="lab">Lo tuyo</div>
     <div>
-      <p class="big">Tres anécdotas tuyas, fuera del teatro. Que solo te hayan pasado a ti.</p>
+      <p class="big">Tres anécdotas tuyas. De teatro o no, lo que quieras contar.</p>
       <label class="txt"><span>Anécdota 1</span><textarea id="a1" maxlength="400" placeholder="Ej.: En un viaje a Lisboa me quedé encerrado en el baño de un tren y salí en la siguiente parada."></textarea></label>
       <label class="txt"><span>Anécdota 2</span><textarea id="a2" maxlength="400" placeholder="Otra que solo te haya pasado a ti…"></textarea></label>
       <label class="txt"><span>Anécdota 3</span><textarea id="a3" maxlength="400" placeholder="La más rara que tengas."></textarea></label>
@@ -246,32 +239,6 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
 <script>
 const db = window.supabase ? supabase.createClient("https://qvocvnmmfwgopdfnqwgd.supabase.co","sb_publishable_rvj3rYOhkmgSx_1OJE_Blw_PQ7WGHa8") : null;
 
-const LISTA = [
-  "Me he quedado dormido en el bus o el metro y me he pasado de parada",
-  "He perdido las llaves, la cartera o el móvil",
-  "He mandado un mensaje a la persona equivocada",
-  "Me he caído en la calle delante de gente",
-  "He fingido hablar por teléfono para no saludar a alguien",
-  "He saludado a alguien que no me saludaba a mí",
-  "He llegado tarde por quedarme dormido",
-  "Me ha dado la risa en un momento serio",
-  "Me he visto una serie entera en un fin de semana",
-  "He cantado a gritos en la ducha o en el coche",
-  "Me he equivocado de día en un plan o un examen",
-  "He llorado con una película de dibujos",
-  "He salido a la calle con algo de ropa del revés",
-  "He cocinado algo que ha salido fatal",
-  "Me he perdido en una ciudad sin batería en el móvil",
-  "He tenido un apodo que prefiero no decir"
-];
-const sel = new Set();
-const box = document.getElementById("checks");
-LISTA.forEach(t => {
-  const b = document.createElement("button"); b.className = "chk"; b.type = "button"; b.textContent = t;
-  b.onclick = () => { sel.has(t) ? sel.delete(t) : sel.add(t); b.classList.toggle("on"); upd(); };
-  box.appendChild(b);
-});
-const upd = () => document.getElementById("selcount").textContent = sel.size + (sel.size === 1 ? " marcada" : " marcadas");
 
 document.querySelectorAll(".ph img").forEach(img => {
   const ok = () => img.parentElement.classList.remove("empty");
@@ -287,7 +254,7 @@ document.getElementById("send").onclick = async () => {
   if (anecdotas.length < 3) { document.getElementById("tuyo").scrollIntoView({behavior:"smooth"}); return msg("Faltan anécdotas: escribe las tres", "err"); }
   if (!db) return msg("Sin conexión. Recarga la página.", "err");
   const btn = document.getElementById("send"); btn.disabled = true; msg("Enviando…");
-  const { error } = await db.from("anecdotas_teatro").insert({ nombre, apellidos, marcadas: [...sel], anecdotas });
+  const { error } = await db.from("anecdotas_teatro").insert({ nombre, apellidos, anecdotas });
   btn.disabled = false;
   if (error) return msg("No se ha podido enviar. Prueba otra vez.", "err");
   msg("Recibido, " + nombre + ". Ni una palabra a nadie 🤫");

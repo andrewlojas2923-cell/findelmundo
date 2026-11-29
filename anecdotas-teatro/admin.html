@@ -189,8 +189,7 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
   </section>
   <div id="datos" hidden>
     <section class="sec"><div class="lab">Respuestas</div><p class="big" id="total"></p></section>
-    <section class="sec"><div class="lab">Lo de todos<br><br><span class="tag">fácil = muchos · media = 2–3</span></div><div id="cuentas"></div></section>
-    <section class="sec"><div class="lab">Anécdotas<br><br><span class="tag">específicas</span></div><div id="lista"></div></section>
+    <section class="sec"><div class="lab">Anécdotas<br><br><span class="tag">3 por persona</span></div><div id="lista"></div></section>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -210,9 +209,6 @@ async function entrar(){
   const list=[...m.values()];
   document.getElementById("login").hidden=true; document.getElementById("datos").hidden=false;
   document.getElementById("total").textContent=list.length+(list.length===1?" persona ha respondido.":" personas han respondido.");
-  const c={}; for(const r of list) for(const x of r.marcadas) (c[x] ||= []).push(r.nombre);
-  document.getElementById("cuentas").innerHTML=Object.entries(c).sort((a,b)=>b[1].length-a[1].length)
-    .map(([t,w])=>`<div class="cnt"><div>${esc(t)}<small>${w.map(esc).join(" · ")}</small></div><b>${w.length}</b></div>`).join("") || '<p class="tag">Nada marcado aún</p>';
   document.getElementById("lista").innerHTML=list.map(r=>`<div class="row"><h3>${esc(r.nombre)} ${esc(r.apellidos)}</h3><ol>${r.anecdotas.map(a=>`<li>${esc(a)}</li>`).join("")}</ol></div>`).join("") || '<p class="tag">Aún no hay respuestas</p>';
 }
 document.getElementById("entrar").onclick=entrar;
