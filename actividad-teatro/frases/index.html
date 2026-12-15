@@ -241,7 +241,7 @@ footer small{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const db = window.supabase ? supabase.createClient("https://qvocvnmmfwgopdfnqwgd.supabase.co","sb_publishable_rvj3rYOhkmgSx_1OJE_Blw_PQ7WGHa8") : null;
-const GENTE = ["Juancho","Juan","Blanca","Fanny","Alicia","Álvaro","Andrés","Mati","Marta"];
+const GENTE = ["Juancho","Juan","Blanca","Fanny","Alicia","Álvaro","Andrés","Mati","Marta","Sonsi"];
 const box = document.getElementById("personas");
 GENTE.forEach((n,i) => box.insertAdjacentHTML("beforeend",
   `<div class="per"><h3><i>${n[0]}</i>${n.slice(1)}</h3><textarea maxlength="200" data-p="${n}" placeholder="La frase típica de ${n}…"></textarea></div>`));
